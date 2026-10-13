@@ -1,0 +1,11 @@
+[project]
+name = "bitcoin-aml-graph-ml"
+version = "1.0.0"
+description = "Illicit-transaction detection on the Elliptic Bitcoin graph: tree models with leakage-safe graph features vs GNNs, temporal evaluation and the dark-market-shutdown drift."
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

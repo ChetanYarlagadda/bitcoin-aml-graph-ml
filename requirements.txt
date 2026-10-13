@@ -1,0 +1,23 @@
+# PyTorch: install the CUDA build for GPU training of the graph models, e.g.
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# (the CPU build also works; the GNNs then take a few minutes longer)
+torch>=2.11
+torch_geometric==2.8.0.post1
+numpy==2.5.3
+pandas==2.3.3
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+lightgbm==4.7.0
+optuna==5.0.0
+shap==0.53.0
+networkx==3.6.1
+matplotlib==3.11.2
+requests==2.34.2
+mlflow==3.17.0
+pytest==9.1.1
+pyflakes==4.0.3
+jupyter==1.1.1
+nbformat==5.11.1
+nbconvert==7.17.1
+ipykernel==7.4.0
