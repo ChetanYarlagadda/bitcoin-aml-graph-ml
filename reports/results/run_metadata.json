@@ -1,0 +1,162 @@
+{
+  "started_utc": "2026-10-10T10:03:43+00:00",
+  "quick": false,
+  "settings": {
+    "first_ts": 1,
+    "last_ts": 49,
+    "val_start": 25,
+    "train_end": 34,
+    "shutdown": 43,
+    "n_trials": 15,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "paper_gcn": {
+      "hidden": 100,
+      "heads": 4,
+      "dropout": 0.0,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "max_epochs": 1000,
+      "patience": 40,
+      "class_weight": [
+        0.3,
+        0.7
+      ]
+    },
+    "n_boot": 2000,
+    "n_boot_ap": 2000,
+    "knn_k": 10,
+    "retrain_delay": 1,
+    "shap_licit": 1500,
+    "leak_cuts": [
+      10,
+      34,
+      43
+    ]
+  },
+  "gnn_config": {
+    "hidden": 100,
+    "heads": 4,
+    "dropout": 0.3,
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "max_epochs": 300,
+    "patience": 40,
+    "class_weight": [
+      0.3,
+      0.7
+    ]
+  },
+  "data": {
+    "source": "data.pyg.org/datasets/elliptic (PyTorch Geometric mirror of the Kaggle Elliptic Data Set)",
+    "sha256": {
+      "elliptic_txs_features.csv.zip": "d33d62159e64b5e889f1a7ea880227c612775b58d409598855e0c4400fa52b3e",
+      "elliptic_txs_edgelist.csv.zip": "a2f9f6b67a39da2d8cf87fe77b9db89571ba6d880e5dd5b5991dc45c80fa34ec",
+      "elliptic_txs_classes.csv.zip": "4ca957f0ceffd5dd164e255c7d5ad9ee69a6fa64ae1dd94d6f113e5ebf3b07ba"
+    },
+    "transactions": 203769,
+    "edges": 234355,
+    "published": {
+      "transactions (nodes)": 203769,
+      "payment flows (edges)": 234355,
+      "illicit": 4545,
+      "licit": 42019,
+      "features per node": 166,
+      "local features (incl. time step)": 94,
+      "aggregated features": 72,
+      "time steps": 49,
+      "edges between different time steps": 0
+    },
+    "train_labelled": 29894,
+    "train_illicit": 3462,
+    "validation_labelled": 6288,
+    "test_labelled": 16670,
+    "test_illicit": 1083,
+    "test_illicit_after_shutdown": 169
+  },
+  "feature_sets": {
+    "LF": 93,
+    "AF": 165,
+    "LF+G": 283,
+    "AF+G": 355
+  },
+  "tuned_params": {
+    "XGBoost": {
+      "n_estimators": 650,
+      "learning_rate": 0.0352605994462227,
+      "max_depth": 7,
+      "min_child_weight": 1.753035807837395,
+      "subsample": 0.7469585403027102,
+      "colsample_bytree": 0.29276744039873037,
+      "reg_lambda": 0.2099329208138702
+    },
+    "LightGBM": {
+      "n_estimators": 350,
+      "learning_rate": 0.06954241509602922,
+      "num_leaves": 26,
+      "min_child_samples": 97,
+      "subsample": 0.551022405374014,
+      "colsample_bytree": 0.3671014048758678,
+      "reg_lambda": 0.004418125737902547,
+      "subsample_freq": 1
+    }
+  },
+  "default_params": {
+    "XGBoost": {
+      "n_estimators": 300,
+      "learning_rate": 0.1,
+      "max_depth": 6
+    },
+    "LightGBM": {
+      "n_estimators": 300,
+      "learning_rate": 0.1,
+      "num_leaves": 31
+    },
+    "Random forest": {
+      "n_estimators": 50,
+      "max_features": 50
+    }
+  },
+  "reference_model": {
+    "model": "LightGBM",
+    "family": "LightGBM",
+    "features": "AF+G"
+  },
+  "best_tree_model": {
+    "model": "LightGBM",
+    "features": "AF+G"
+  },
+  "timings_s": {
+    "download": 0.1,
+    "load": 0.1,
+    "graph features": 0.2,
+    "leakage check": 1.8,
+    "paper reproduction": 37.7,
+    "optuna": 0.0,
+    "tabular models": 0.2,
+    "graph neural networks": 126.7,
+    "evaluation": 42.3,
+    "pitfalls": 0.3,
+    "drift": 4.7,
+    "shap": 6.3
+  },
+  "gpu_stages": [
+    "graph neural networks"
+  ],
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "optuna": "5.0.0",
+    "shap": "0.53.0",
+    "torch": "2.11.0+cu128",
+    "torch_geometric": "2.8.0.post1"
+  }
+}

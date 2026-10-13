@@ -1,0 +1,14 @@
+statistic,published,observed,match,check
+transactions (nodes),203769,203769.0,True,published statistic
+payment flows (edges),234355,234355.0,True,published statistic
+illicit,4545,4545.0,True,published statistic
+licit,42019,42019.0,True,published statistic
+features per node,166,166.0,True,published statistic
+local features (incl. time step),94,94.0,True,published statistic
+aggregated features,72,72.0,True,published statistic
+time steps,49,49.0,True,published statistic
+edges between different time steps,0,0.0,True,published statistic
+time steps that are one connected component,49,49.0,True,published statistic
+graph features of time step 10 after removing later steps: max |change|,0,0.0,True,leakage
+graph features of time step 34 after removing later steps: max |change|,0,0.0,True,leakage
+graph features of time step 43 after removing later steps: max |change|,0,0.0,True,leakage

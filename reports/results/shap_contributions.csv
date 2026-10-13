@@ -1,0 +1,57 @@
+model,label,period,group,mean_shap,transactions,level
+LightGBM (AF+G),illicit,after,Local,0.8212265372848399,169.0,group
+LightGBM (AF+G),illicit,before,Local,11.004317196601924,914.0,group
+LightGBM (AF+G),licit,after,Local,-0.274391332842236,630.0,group
+LightGBM (AF+G),licit,before,Local,-0.47251274101948587,870.0,group
+LightGBM (AF+G),illicit,after,Aggregated (Elliptic),0.3148773581054055,169.0,group
+LightGBM (AF+G),illicit,before,Aggregated (Elliptic),2.0608792441799926,914.0,group
+LightGBM (AF+G),licit,after,Aggregated (Elliptic),-0.5608719204788224,630.0,group
+LightGBM (AF+G),licit,before,Aggregated (Elliptic),-0.44604602084118394,870.0,group
+LightGBM (AF+G),illicit,after,Graph structure,0.11172910961490265,169.0,group
+LightGBM (AF+G),illicit,before,Graph structure,0.043974360181159376,914.0,group
+LightGBM (AF+G),licit,after,Graph structure,0.016240175632328595,630.0,group
+LightGBM (AF+G),licit,before,Graph structure,0.008352150910233443,870.0,group
+LightGBM (AF+G),illicit,after,Neighbour means,0.6278909550920218,169.0,group
+LightGBM (AF+G),illicit,before,Neighbour means,2.0155952277002025,914.0,group
+LightGBM (AF+G),licit,after,Neighbour means,-0.03185146514777335,630.0,group
+LightGBM (AF+G),licit,before,Neighbour means,0.07065613945289033,870.0,group
+,illicit,after,local_53,-0.19924618550461273,,feature
+,illicit,before,local_53,1.6684208489204708,,feature
+,licit,after,local_53,0.00826216026358166,,feature
+,licit,before,local_53,-0.10844892917427196,,feature
+,illicit,after,local_47,-0.14800085526146642,,feature
+,illicit,before,local_47,0.5819586484585247,,feature
+,licit,after,local_47,-0.028152760171028846,,feature
+,licit,before,local_47,-0.023368203670700357,,feature
+,illicit,after,local_02,0.36709982186116413,,feature
+,illicit,before,local_02,0.48063591194091476,,feature
+,licit,after,local_02,0.2815843773808087,,feature
+,licit,before,local_02,0.2312471746576648,,feature
+,illicit,after,local_90,0.022740086262657236,,feature
+,illicit,before,local_90,0.7232038361610996,,feature
+,licit,after,local_90,-0.09120592318613753,,feature
+,licit,before,local_90,-0.07817981404638868,,feature
+,illicit,after,local_05,0.06630201391466937,,feature
+,illicit,before,local_05,0.7286816057123614,,feature
+,licit,after,local_05,-0.12031091463914288,,feature
+,licit,before,local_05,-0.07484813133419324,,feature
+,illicit,after,agg_39,-0.09920751889509753,,feature
+,illicit,before,agg_39,0.5403916731175951,,feature
+,licit,after,agg_39,-0.10089493237950596,,feature
+,licit,before,agg_39,-0.0996449038278932,,feature
+,illicit,after,local_59,0.24087873412693853,,feature
+,illicit,before,local_59,0.32005162761254635,,feature
+,licit,after,local_59,0.05727379680418934,,feature
+,licit,before,local_59,0.008798028364800743,,feature
+,illicit,after,local_03,0.3845879984249358,,feature
+,illicit,before,local_03,0.2856423916603619,,feature
+,licit,after,local_03,0.18039728419388532,,feature
+,licit,before,local_03,0.1516545773744024,,feature
+,illicit,after,local_55,-0.06467767501481869,,feature
+,illicit,before,local_55,0.5171037100885106,,feature
+,licit,after,local_55,-0.0019590107565877236,,feature
+,licit,before,local_55,-0.023270266035630184,,feature
+,illicit,after,agg_32,0.23317793505861603,,feature
+,illicit,before,agg_32,0.10820439864054678,,feature
+,licit,after,agg_32,-0.05805936915772445,,feature
+,licit,before,agg_32,-0.05555942268247275,,feature
