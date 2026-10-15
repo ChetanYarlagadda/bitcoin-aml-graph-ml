@@ -1,5 +1,7 @@
 # Anti-Money-Laundering on the Bitcoin Transaction Graph
 
+[![CI](https://github.com/ChetanYarlagadda/bitcoin-aml-graph-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/ChetanYarlagadda/bitcoin-aml-graph-ml/actions/workflows/ci.yml)
+
 **Can a model trained on past Bitcoin transactions flag illicit ones in the weeks that follow, and does the
 transaction graph help?** This project compares logistic regression, random forests, XGBoost and LightGBM (on local,
 aggregated and leakage-safe graph features) with graph neural networks (GCN, GraphSAGE, GAT in PyTorch Geometric) on
@@ -288,6 +290,7 @@ scripts/             run_pipeline.py (all experiments), make_figures.py
 notebooks/           analysis.ipynb, the walkthrough with every table
 reports/             figures/ and results/ (every number quoted above)
 tests/               pytest suite (graph features and leakage, metrics and bootstrap, parsing, models, GNNs, SHAP, drift)
+.github/workflows/   CI: pyflakes and the pytest suite on CPU-only PyTorch (synthetic graphs, no data download)
 ```
 
 ## License
