@@ -289,7 +289,7 @@ amlgraph/
 scripts/             run_pipeline.py (all experiments), make_figures.py
 notebooks/           analysis.ipynb, the walkthrough with every table
 reports/             figures/ and results/ (every number quoted above)
-tests/               pytest suite (graph features and leakage, metrics and bootstrap, parsing, models, GNNs, SHAP, drift)
+tests/               pytest suite (graph features and leakage, metrics and bootstrap, parsing, models, GNNs and their early stopping, SHAP, drift)
 .github/workflows/   CI: pyflakes and the pytest suite on CPU-only PyTorch (synthetic graphs, no data download)
 ```
 

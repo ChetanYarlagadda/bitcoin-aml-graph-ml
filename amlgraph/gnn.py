@@ -98,6 +98,8 @@ def train(kind: str, g: Graph, train_mask: np.ndarray, cfg: GNNConfig, seed: int
     With ``val_mask`` the model keeps the epoch with the best validation average precision and stops after
     ``cfg.patience`` epochs without improvement; with ``epochs`` it trains exactly that many epochs.
     Returns the model, the chosen epoch count and the validation AP history.
+
+    Raises ``ValueError`` if ``val_mask`` selects no labelled illicit node, because validation AP is then undefined.
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -107,6 +109,8 @@ def train(kind: str, g: Graph, train_mask: np.ndarray, cfg: GNNConfig, seed: int
     loss_fn = nn.CrossEntropyLoss(weight=torch.tensor(cfg.class_weight, device=device))
     tr = torch.as_tensor(train_mask, device=device)
     y_val = g.y.cpu().numpy()[val_mask] if val_mask is not None else None
+    if y_val is not None and not (y_val == 1).any():
+        raise ValueError("val_mask selects no labelled illicit node: validation AP and early stopping are undefined")
     best_ap, best_epoch, best_state, history = -1.0, 0, None, []
     for epoch in range(1, (epochs or cfg.max_epochs) + 1):
         model.train()
