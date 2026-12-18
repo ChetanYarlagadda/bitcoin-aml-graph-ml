@@ -1,6 +1,27 @@
-# Anti-Money-Laundering on the Bitcoin Transaction Graph
+<!-- header:start -->
+<div align="center">
+
+<img src=".github/assets/banner.png" alt="Boosted trees beat graph neural nets on Bitcoin Tree models and graph neural networks compared on 203,769 Bitcoin transactions, split by time." width="100%">
+
+<br>
 
 [![CI](https://github.com/ChetanYarlagadda/bitcoin-aml-graph-ml/actions/workflows/ci.yml/badge.svg)](https://github.com/ChetanYarlagadda/bitcoin-aml-graph-ml/actions/workflows/ci.yml)
+![models: LightGBM + XGBoost](https://img.shields.io/badge/models-LightGBM_%2B_XGBoost-1b1b1f?style=flat-square)
+![GNN: PyTorch Geometric](https://img.shields.io/badge/GNN-PyTorch_Geometric-1b1b1f?style=flat-square)
+![data: Elliptic](https://img.shields.io/badge/data-Elliptic-1b1b1f?style=flat-square)
+![explain: SHAP](https://img.shields.io/badge/explain-SHAP-1b1b1f?style=flat-square)
+[![license: MIT](https://img.shields.io/badge/license-MIT-1b1b1f?style=flat-square)](LICENSE)
+
+**[Key findings](#key-findings)** · **[Results](#results)** · **[Method](#method)** · **[Limitations](#validation-and-limitations)**
+
+</div>
+<!-- header:end -->
+
+## What this is
+
+Some Bitcoin payments come from scams, ransomware and dark markets. This project trains models on past labelled transactions and tests whether they can flag illicit ones in the weeks that follow, and whether the web of payments between transactions helps.
+
+**Boosted tree models beat every graph neural network** (F1 0.821 against 0.672). The less flattering result is reported too: **every model stops working after a dark market shuts down** mid-test, and retraining recovers only after about ten weeks.
 
 **Can a model trained on past Bitcoin transactions flag illicit ones in the weeks that follow, and does the
 transaction graph help?** This project compares logistic regression, random forests, XGBoost and LightGBM (on local,
@@ -299,3 +320,9 @@ MIT; see [LICENSE](LICENSE). The Elliptic Data Set is licensed CC BY-NC-ND 4.0 b
 redistributed here. Weber, M., Domeniconi, G., Chen, J., Weidele, D. K. I., Bellei, C., Robinson, T. and Leiserson,
 C. E. (2019). Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial
 Forensics. KDD '19 Workshop on Anomaly Detection in Finance.
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://chetansaiyarlagadda.com">Chetan Sai Yarlagadda</a> · <a href="https://github.com/ChetanYarlagadda">more projects</a></sub>
+</div>
