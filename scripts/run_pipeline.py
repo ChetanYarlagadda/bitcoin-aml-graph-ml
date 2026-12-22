@@ -130,6 +130,13 @@ def cached(cache_dir: Path, name: str, spec: dict, fn: Callable[[], dict]) -> di
     return out
 
 
+def array_digest(x: np.ndarray) -> str:
+    """Short SHA-256 of an array's dtype, shape and values, for cache keys of models fitted on computed inputs."""
+    h = hashlib.sha256(f"{x.dtype.str}{x.shape}".encode())
+    h.update(np.ascontiguousarray(x).tobytes())
+    return h.hexdigest()[:16]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="smoke test on a subset with tiny budgets")
@@ -168,7 +175,9 @@ def main() -> None:
     test_steps = sorted(np.unique(ts_test).tolist())
     split_spec = {**data_spec, "val_start": S.val_start, "train_end": S.train_end}
 
-    def tabular(name: str, fs: str, x: np.ndarray, params: dict | None, seed: int = 0, val: bool = True, scale: bool = True) -> dict:
+    def tabular(name: str, fs: str, x: np.ndarray, params: dict | None, seed: int = 0, val: bool = True, scale: bool = True,
+                inputs: dict | None = None) -> dict:
+        """Cached fit and predictions; ``inputs`` identifies columns of ``x`` that the data digest does not determine."""
         def fn() -> dict:
             out = {}
             if val:
@@ -179,7 +188,7 @@ def main() -> None:
             out["test_prob"] = fit_predict(name, x[train_m], y[train_m], x[test_m], params, seed, scale)[1]
             out["test_seconds"] = np.array(time.perf_counter() - t0)
             return out
-        spec = {**split_spec, "model": name, "fs": fs, "n_features": x.shape[1], "params": params, "seed": seed, "val": val, "scale": scale}
+        spec = {**split_spec, "model": name, "fs": fs, "n_features": x.shape[1], "params": params, "seed": seed, "val": val, "scale": scale, **(inputs or {})}
         return cached(CACHE, f"{name}-{fs}", spec, fn)
 
     records: list[dict] = []  # one per (model, features, seed)
@@ -277,7 +286,8 @@ def main() -> None:
         emb = np.zeros((d.n, embeddings["train"].shape[1]), dtype=np.float32)
         emb[tr_nodes], emb[te_nodes] = embeddings["train"], embeddings["test"]
         x = np.hstack([x_af, emb])
-        add("Random forest", "Random forest", "AF+NE", 0, tabular("Random forest", "AF+NE", x, None, val=False))
+        add("Random forest", "Random forest", "AF+NE", 0, tabular("Random forest", "AF+NE", x, None, val=False,
+                                                                       inputs={"embeddings": array_digest(emb)}))
 
     timer.run("tabular models", with_embeddings)
 

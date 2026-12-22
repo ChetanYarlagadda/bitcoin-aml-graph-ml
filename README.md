@@ -290,7 +290,8 @@ pytest
 ```
 
 Graph features, every model's predictions, the Optuna studies and the GNN outputs are cached in `data/cache/` under
-keys that include their settings and the data digest, so re-runs only recompute what changed. The GNNs take about
+keys that include their settings and the data digest (plus a digest of the GCN embeddings for AF+NE), so re-runs
+only recompute what changed. The GNNs take about
 5 GPU-minutes in total, 2 of them for the 1,000-epoch paper-schedule GCN.
 
 ## Project structure
@@ -310,7 +311,7 @@ amlgraph/
 scripts/             run_pipeline.py (all experiments), make_figures.py
 notebooks/           analysis.ipynb, the walkthrough with every table
 reports/             figures/ and results/ (every number quoted above)
-tests/               pytest suite (graph features and leakage, metrics and bootstrap, parsing, models, GNNs and their early stopping, SHAP, drift)
+tests/               pytest suite (graph features and leakage, metrics and bootstrap, parsing, models, GNNs and their early stopping, SHAP, drift, prediction cache)
 .github/workflows/   CI: pyflakes and the pytest suite on CPU-only PyTorch (synthetic graphs, no data download)
 ```
 
